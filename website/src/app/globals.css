@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-accent: #c2410c;
+  --color-accent-dark: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Language switch: show only the chosen variant (set on <html data-lang> before paint). */
+html[data-lang="en"] [data-l]:not([data-l="en"]),
+html[data-lang="hinglish"] [data-l]:not([data-l="hinglish"]),
+html[data-lang="hi"] [data-l]:not([data-l="hi"]) {
+  display: none !important;
+}
+
+/* cmdk palette */
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(0 0 0 / 0.55);
+}
+[cmdk-dialog] {
+  position: fixed;
+  left: 50%;
+  top: 12vh;
+  z-index: 61;
+  width: min(640px, calc(100vw - 32px));
+  transform: translateX(-50%);
+}
+[cmdk-item][data-selected="true"] {
+  background: rgb(242 145 17 / 0.14);
+}
+[cmdk-group-heading] {
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Syntax colours for code blocks (highlight.js classes, GitHub-dark style; blocks are always dark). */
+.hljs-keyword,
+.hljs-built_in,
+.hljs-type,
+.hljs-literal,
+.hljs-meta .hljs-keyword {
+  color: #ff7b72;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attr,
+.hljs-attribute,
+.hljs-selector-attr {
+  color: #79c0ff;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #d2a8ff;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+.hljs-operator,
+.hljs-punctuation {
+  color: #e6edf3;
+}
+.hljs-name,
+.hljs-tag,
+.hljs-selector-tag {
+  color: #7ee787;
+}
+.hljs-params,
+.hljs-property {
+  color: #ffa657;
+}
+.hljs-meta {
+  color: #f2cc60;
+}
+.hljs-addition {
+  color: #aff5b4;
+  background: rgb(46 160 67 / 0.15);
+}
+.hljs-deletion {
+  color: #ffdcd7;
+  background: rgb(248 81 73 / 0.15);
+}
